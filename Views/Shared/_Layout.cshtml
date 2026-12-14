@@ -1,0 +1,42 @@
+@using AspNetMvc52.Utils
+@{
+    AppAcross.UserTicketData me = AppAcross.CurrentUser();
+}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>@AppAcross.AppName</title>
+    <link rel="icon" href="@Url.Content("~/favicon.ico")" />
+    <link rel="stylesheet" href="@Url.Content("~/Styles/Global.css")" />
+</head>
+<body data-base="@Url.Content("~/")">
+    <header class="app-top">
+        <div class="app-brand">@AppAcross.AppName</div>
+        <div class="app-user">
+            <span class="app-site">@(me == null ? "" : me.SiteName)</span>
+            <span class="app-name">@(me == null ? "" : me.UserName)</span>
+            @using (Html.BeginForm("SignOut", "Login", new { area = "" }, FormMethod.Post, new { @class = "app-signout" }))
+            {
+                @Html.AntiForgeryToken()
+                <button type="submit" class="app-btn">Sign out</button>
+            }
+        </div>
+    </header>
+    <div class="app-main">
+        <nav class="app-menu">
+            @RenderBody()
+        </nav>
+        <section class="app-content">
+            <div id="app-tabs" class="app-tabs"></div>
+            <div id="app-pages" class="app-pages">
+                <div id="app-empty" class="app-empty">Select a menu.</div>
+            </div>
+        </section>
+    </div>
+    <div id="app-loading" class="app-loading"><div class="app-spinner"></div></div>
+    <div id="app-msg" class="app-msg"></div>
+    <script src="@Url.Content("~/Scripts/layout.js")"></script>
+</body>
+</html>

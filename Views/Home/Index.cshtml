@@ -1,0 +1,6 @@
+@model List<AspNetMvc52.Controllers.AppPage>
+
+@foreach (var page in Model)
+{
+    <button type="button" class="app-menuitem" data-name="@page.PageName" data-area="@page.Area" data-controller="@page.Controller" data-action="@page.Action">@page.PageName</button>
+}

@@ -1,0 +1,38 @@
+<style>
+    .sales-wrap { padding: 16px; }
+    .sales-title { margin: 0 0 12px; font-size: 20px; color: #333; }
+    .sales-row { display: flex; gap: 8px; flex-wrap: wrap; }
+    .sales-row input { flex: 1 1 220px; max-width: 320px; padding: 8px 12px; border: 1px solid #ccc; border-radius: 6px; font-size: 14px; }
+    .sales-result { margin-top: 14px; font-size: 14px; }
+    .sales-ok { color: #1a7f37; }
+    .sales-err { color: #c00; }
+</style>
+
+<div class="sales-wrap">
+    <h2 class="sales-title">Sales</h2>
+    <div class="sales-row">
+        <input id="sales-name" type="text" maxlength="50" placeholder="Your name" />
+        <button id="sales-hello" type="button" class="app-btn">Say hello</button>
+    </div>
+    <div id="sales-result" class="sales-result"></div>
+</div>
+
+<script>
+    var SalesJs = (function () {
+        function hello() {
+            var name = document.getElementById('sales-name').value;
+            App.post('Sales/Sales/Hello', { name: name }).then(function (r) {
+                var box = document.getElementById('sales-result');
+                box.className = 'sales-result ' + (r.ok ? 'sales-ok' : 'sales-err');
+                box.textContent = r.ok ? r.data.Message + ' - ' + r.data.SiteName + ' - ' + r.data.Time : r.msg;
+            });
+        }
+
+        document.getElementById('sales-hello').addEventListener('click', hello);
+        document.getElementById('sales-name').addEventListener('keydown', function (e) {
+            if (e.key === 'Enter') hello();
+        });
+
+        return { hello: hello };
+    })();
+</script>

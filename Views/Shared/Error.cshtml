@@ -1,0 +1,25 @@
+@{
+    Layout = null;
+}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Error</title>
+    <style>
+        body { margin: 0; font-family: 'Segoe UI', Tahoma, Arial, sans-serif; background: #f0f2f5; display: flex; justify-content: center; align-items: center; min-height: 100vh; }
+        .err-box { background: #fff; padding: 32px 40px; border-radius: 10px; box-shadow: 0 4px 20px rgba(0,0,0,.1); text-align: center; }
+        .err-box h1 { margin: 0 0 10px; font-size: 22px; color: #333; }
+        .err-box p { margin: 0 0 20px; color: #666; font-size: 14px; }
+        .err-box a { color: #4a90e2; font-size: 14px; }
+    </style>
+</head>
+<body>
+    <div class="err-box">
+        <h1>Something went wrong.</h1>
+        <p>An error occurred while processing your request.</p>
+        <a href="@Url.Content("~/")">Back to home</a>
+    </div>
+</body>
+</html>

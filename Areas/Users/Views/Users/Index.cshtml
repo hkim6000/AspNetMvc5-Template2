@@ -1,0 +1,46 @@
+<style>
+    .users-wrap { padding: 16px; }
+    .users-title { margin: 0 0 12px; font-size: 20px; color: #333; }
+    .users-table { border-collapse: collapse; font-size: 14px; margin-bottom: 12px; }
+    .users-table th, .users-table td { border: 1px solid #ddd; padding: 6px 12px; text-align: left; }
+    .users-table th { background: #f5f7fa; color: #555; width: 120px; }
+    .users-err { color: #c00; font-size: 14px; }
+</style>
+
+<div class="users-wrap">
+    <h2 class="users-title">Users</h2>
+    <table class="users-table"><tbody id="users-body"></tbody></table>
+    <div id="users-err" class="users-err"></div>
+    <button id="users-refresh" type="button" class="app-btn">Refresh</button>
+</div>
+
+<script>
+    var UsersJs = (function () {
+        var fields = ['UserId', 'UserName', 'Role', 'SiteId', 'SiteName', 'IpAddress'];
+
+        function load() {
+            App.post('Users/Users/WhoAmI', {}).then(function (r) {
+                var body = document.getElementById('users-body');
+                var err = document.getElementById('users-err');
+                body.textContent = '';
+                err.textContent = r.ok ? '' : r.msg;
+                if (!r.ok) return;
+                fields.forEach(function (f) {
+                    var tr = document.createElement('tr');
+                    var th = document.createElement('th');
+                    var td = document.createElement('td');
+                    th.textContent = f;
+                    td.textContent = r.data[f] == null ? '' : r.data[f];
+                    tr.appendChild(th);
+                    tr.appendChild(td);
+                    body.appendChild(tr);
+                });
+            });
+        }
+
+        document.getElementById('users-refresh').addEventListener('click', load);
+        load();
+
+        return { load: load };
+    })();
+</script>
